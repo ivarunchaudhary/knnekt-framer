@@ -1,0 +1,222 @@
+/* Pillars — every rule scoped under .sec-pillars */
+
+.sec-pillars {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sec-pillars__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+/* Display headline — the section's own <h2>, separate from the SectionHeader
+   mono row above it. Measured at 1440px: 94px/700/--ink, x=32 (flush with
+   this container's own padding, so no extra offset is needed).
+   Header row → headline gap measures 130px live. `.sec-head` contributes
+   3rem top + 1.5rem bottom padding; Process/Trust add the remaining ~106px
+   as margin here — match that mechanism rather than inventing a new one. */
+.sec-pillars__headline {
+  margin: clamp(2.5rem, 7vw, 6.625rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 9.36vw, 5.875rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ---- Pillar list: a sticky stack ----
+   Measured live (scripts/probe-range.mjs 3880 5060): the first three cards are
+   `position: sticky` with tops 80px / 120px / 160px and z-index 1 / 2 / 3; the
+   fourth is left in normal flow and, being last in DOM order, paints over the
+   others. So as the section scrolls each card parks 40px lower than the one
+   before, and the next slides up to cover it — leaving a 40px sliver of every
+   parked card visible. Card tops measured 4140 / 4348 / 4556 / 4771 against
+   heights 194 / 194 / 201 / 194, i.e. a uniform 14px gap.
+
+   The stack only reads if the cards are opaque, which is why the inner box
+   carries `background: var(--paper)` even though that is the page colour —
+   it is what hides the card underneath, not decoration. */
+
+.sec-pillars__list {
+  list-style: none;
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem; /* measured 14px */
+}
+
+.sec-pillars__card {
+  position: sticky;
+  /* Each card is offset 40px below the previous one. --stack-top is set per
+     item in Pillars.jsx from the item's index. */
+  top: var(--stack-top);
+  z-index: var(--stack-z);
+}
+
+/* The last card stays in normal flow — it slides up over the parked stack
+   rather than parking itself, which is what closes the sequence. */
+.sec-pillars__card:last-child {
+  position: static;
+}
+
+/* The live inner box is x32 w1376 (flush with the container), no radius and no
+   border — those still hold. Card size is a deliberate departure from the live site, at the owner's
+   request: one card now occupies well over the space two did. The live card
+   measures 194px tall (23px + a 92x130 thumbnail + 41px); this one is 470px
+   (52px + a 249x352 thumbnail + 66px). Everything else — the sticky stack
+   offsets, the tag pills, the body column — is unchanged. */
+.sec-pillars__card-inner {
+  background: var(--paper);
+  padding: 3.25rem 1.25rem 4.125rem;
+  display: grid;
+  /* Content box is 1336px wide at 1440. The enlarged thumbnail takes its extra
+     width out of the name track, not the body track, so the body and tags stay
+     on their measured x720 with a 668px column: 249 + 96 + 323 + 668 = 1336,
+     exactly as 92 + 96 + 480 + 668 did before. */
+  grid-template-columns: 18.638% 7.186% 24.176% 50%;
+  grid-template-areas:
+    "thumb num name body"
+    "thumb num name tags";
+  /* The thumbnail spans both rows, so without explicit row sizing its 297px
+     height is shared between them and the tags drift far below the body.
+     Pinning row 1 to its content keeps the tag row directly under the copy. */
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  column-gap: 0;
+  row-gap: 1.125rem; /* body bottom 4237 -> tag row top 4255 */
+}
+
+.sec-pillars__thumb {
+  grid-area: thumb;
+  display: block;
+  width: 15.5625rem; /* 249px */
+  height: 22rem; /* 352px — same 92:130 aspect as the live thumbnail */
+  object-fit: cover;
+  border-radius: 0.25rem; /* measured 4px */
+}
+
+/* Measured: "01" sits at x182 and "02"–"04" at x178-179 with differing text
+   widths, i.e. every number is centred on x≈196 rather than sharing a left
+   edge — a centred cell, not a left-aligned one. */
+.sec-pillars__num {
+  grid-area: num;
+  align-self: start;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2.917vw, 2.1875rem); /* 35px: 1.25x the live 28 */
+  line-height: 1.4286; /* 40/28 */
+  letter-spacing: -0.0357em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-pillars__name {
+  grid-area: name;
+  align-self: start;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.2rem, 2.5vw, 1.875rem); /* 30px: 1.25x the live 24 */
+  line-height: 1.25; /* 30/24 */
+  letter-spacing: -0.0417em;
+  color: var(--ink);
+}
+
+.sec-pillars__text {
+  grid-area: body;
+  align-self: start;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.05rem, 2.5vw, 1.875rem); /* 30px: 1.25x the live 24 */
+  line-height: 1.25;
+  letter-spacing: -0.0417em;
+  color: var(--ink);
+}
+
+.sec-pillars__tags {
+  grid-area: tags;
+  align-self: start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  /* Measured: consecutive tag boxes sit 10px apart, wrapped rows 10px apart
+     (tag row tops 4657 -> 4691 against a 24px box height). */
+  gap: 0.625rem;
+}
+
+/* Measured pill: background --block (rgb 221,221,221), radius 5px, padding
+   1px 7px, no border — the outlined tag this used to be was wrong. */
+.sec-pillars__tag {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(0.8rem, 1.332vw, 1rem);
+  line-height: 1.4; /* 22.4/16 */
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  background: var(--block);
+  padding: 0.0625rem 0.4375rem;
+  border-radius: var(--r-tag);
+  white-space: nowrap;
+}
+
+/* Under reduced motion the stack still reads as a stack — sticky is not an
+   animation — but we drop it anyway so nothing overlaps for readers who have
+   asked for stillness, and so the section is a plain list to scroll through. */
+@media (prefers-reduced-motion: reduce) {
+  .sec-pillars__card {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  .sec-pillars__card-inner {
+    grid-template-columns: 15.5625rem 3.5rem 1fr;
+    grid-template-areas:
+      "thumb num name"
+      "thumb num body"
+      "thumb num tags";
+    column-gap: 1rem;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Below this width the cards are taller than the space between them, so a
+     sticky stack would cover the copy instead of revealing it. */
+  .sec-pillars__card {
+    position: static;
+  }
+
+  .sec-pillars__card-inner {
+    grid-template-columns: 10rem 1fr;
+    grid-template-areas:
+      "thumb num"
+      "thumb name"
+      "body  body"
+      "tags  tags";
+    column-gap: 1rem;
+    padding: 1.25rem 1rem 1.5rem;
+  }
+
+  .sec-pillars__num {
+    text-align: left;
+  }
+
+  .sec-pillars__tag {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 390px) {
+  .sec-pillars__headline {
+    letter-spacing: -0.02em;
+  }
+}

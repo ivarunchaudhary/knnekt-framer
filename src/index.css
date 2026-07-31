@@ -1,0 +1,543 @@
+@font-face {
+  font-family: 'Geist';
+  src: url('./assets/fonts/Geist-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('./assets/fonts/Geist-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('./assets/fonts/Geist-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('./assets/fonts/Geist-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('./assets/fonts/Geist-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('./assets/fonts/GeistMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('./assets/fonts/GeistMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('./assets/fonts/BebasNeue-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #EDEDED;
+  --block: #DDDDDD;
+  --ink: #171717;
+  --ink-deep: #0A0A0A;
+  --grey: #666666;
+  --grey-dark: #454545;
+  --lime: #CDFF71;
+  --blue: #59BBD5;
+
+  /* Text on dark surfaces is pure white on the live site, not --paper.
+     --white-mute is the rgba(255,255,255,.5) used for the footer's small
+     mono labels. */
+  --white: #FFFFFF;
+  --white-mute: rgba(255, 255, 255, 0.5);
+
+  --r-tag: 5px;
+  --r-card: 10px;
+  --r-pill: 100px;
+
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: 'Bebas Neue', var(--font-sans);
+}
+
+/* ---- The live type scale ----------------------------------------------
+   Measured off knnekt.framer.website at 1440px. `line-height: normal` is
+   never correct here — the live site sets an explicit value at every size,
+   and leaving it unset was the single largest source of vertical drift
+   (the replica came out 874px shorter than the original).
+
+   size  family      weight  line-height  letter-spacing
+    12   Geist        500     14.4px       +0.5px
+    14   Geist Mono   500/700 21px         -0.8px
+    14   Geist        500     18.2px       -0.5px
+    16   Geist        500     20 / 22.4px  -0.8px
+    16   Geist Mono   500     19.2px       -0.5px
+    18   Geist        500     21.6 / 20px  -1px / -0.8px
+    20   Geist        600     24px         -1px
+    22   Geist        500     26.4 / 27px  -1.3px / -0.9px
+    24   Geist        500     30px         -1px
+    28   Geist        600     40px         -1px
+    30   Geist        600     30px         -1.9px
+    32   Bebas Neue   400     38.4px       -1px
+    38   Geist        600     44px         -1px
+    40   Geist        700     46px         -1.8px
+    46   Geist        600     46px         -2.2px
+    62   Geist        700     60px         -2px
+    63   Geist        700     140px        -6px
+    94   Geist        700     94px         -3px
+   116   Geist        700     92.5px       -3px
+   174   Geist        700     174px        -8px
+   ---------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Available to any component that needs an accessible-only copy of text —
+   used by Marquee, whose visible track is aria-hidden, and by the
+   Difference table's caption. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Pill ---- */
+
+/* Measured Geist 500 16/22.4 at -0.8px in pure white — the pill label is
+   sans, not mono. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.4rem 0.4rem 1.1rem;
+  border-radius: var(--r-pill);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: opacity 0.2s ease;
+}
+
+.pill:hover { opacity: 0.85; }
+
+.pill--dark {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.pill--lime {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.pill__label { display: inline-block; }
+
+/* ---- SectionHeader ---- */
+
+/* Measured off the live site at 1440px: all three parts are 14px Geist Mono
+   500 in --ink (NOT grey), letter-spacing -0.8px, on one row. The index sits
+   at the container's left edge and the quip's right edge lands flush with the
+   container's right edge.
+
+   The middle part's x looked arbitrary across sections (561-797px at 1440)
+   until both captures could be compared. The rule is exact: the subtitle and
+   the quip form a pair separated by a CONSTANT 467px gap, with the quip's
+   right edge flush at the container edge. Solving for the subtitle's left
+   edge gives `x = 941 - width(subtitle) - width(quip)`, which reproduces all
+   five measured positions to within 1px:
+     metrics 941-213-144=584   proof 941-91-289=561   process 941-106-213=622
+     trust   941-182-53 =706   faq   941-38-106=797
+   So: flex, index left, quip right, and a fixed gap between the two. */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  padding: 3rem 0 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.057em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-head__subtitle {
+  margin-inline-start: auto;
+  margin-inline-end: min(32.43vw, 467px);
+}
+
+/* Also matches h2.sec-head__quip — FAQ promotes the quip to a real heading
+   for correct document outline, and it must not pick up heading defaults. */
+.sec-head__quip {
+  margin: 0;
+  font: inherit;
+  text-align: right;
+}
+
+/* On dark surfaces the same row inverts to bone. */
+.sec-head--invert { color: var(--paper); }
+
+@media (max-width: 720px) {
+  .sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .sec-head__subtitle {
+    margin-inline: 0;
+  }
+
+  .sec-head__quip {
+    text-align: left;
+  }
+}
+
+/* ---- Marquee ---- */
+
+.marquee { overflow: hidden; background: var(--ink); color: var(--white); }
+
+/* Spacing lives on the items, not as a flex `gap`, so each copy of the item
+   set is self-contained. With `gap`, 2N children have 2N-1 gaps, so half the
+   track width falls one half-gap short of where the second copy starts and
+   the strip visibly snaps back by gap/2 at the end of every cycle. */
+.marquee__track { display: flex; width: max-content; white-space: nowrap;
+  will-change: transform; animation: marquee linear infinite; }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+@media (prefers-reduced-motion: reduce) { .marquee__track { animation: none } }
+
+/* Measured inter-item spacing is 80px: items at y=948 run 10->310, the next
+   390->608, uniform across the copy seam. Type is Geist Mono 500 16/19.2
+   at -0.5px in pure white. */
+.marquee__item {
+  padding: 0.9rem 5rem 0.9rem 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.031em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* ---- Nav ---- */
+
+/* The 90rem cap matches every section container, so above 1440px the
+   wordmark stays aligned with the hero eyebrow instead of hugging the
+   viewport edge. Measured wordmark x is 61px at 1440. */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  /* Symmetric 32px, matching every other section. The earlier 61px left inset
+     came from measuring the wordmark's *lettering*, which starts at x61 — but
+     the 25px logo mark ahead of it starts at x32, flush with the CTA pill's
+     right edge at x1408. */
+  padding-inline: calc(max(0px, (100% - 90rem) / 2) + clamp(1.25rem, 4vw, 2rem));
+  background: var(--paper);
+}
+
+/* Measured: the 25px logo mark sits at x32 and the lettering starts at x61. */
+.nav__wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.031em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav__mark {
+  flex: none;
+  display: block;
+}
+
+/* Measured link starts 556 / 659 / 755, each label followed by its 12px index
+   — the gap between one index's right edge and the next label is ~40px. */
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  /* Internal spacing matches live exactly (Home->Blog 103px, Blog->Contact
+     95px); this shifts the whole group onto the measured 556/659/755. Under
+     space-between, widening this box on its leading edge halves into the two
+     flex gaps, so the group moves half of whatever is set here. */
+  margin: 0 0 0 0.9375rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Measured Geist 500 16/20 at -0.8px — NOT Geist Mono. Only the small
+   superscript index is at 12px. */
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  /* Measured: "Home" ends at 597 and its "01" index starts at 605 — 8px. */
+  gap: 0.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.05em;
+}
+
+/* Measured Geist 500 12/14.4 at +0.5px. */
+.nav__num {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.042em;
+  color: var(--grey);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+}
+
+/* Measured: a 46x46 white ring at x1244 holding the 42x42 avatar at x1246,
+   sitting over the pill that starts at x1260 — a 30px overlap. */
+.nav__avatar-wrap {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: block;
+  width: 2.875rem;
+  height: 2.875rem;
+  margin-right: -1.875rem;
+  padding: 0.125rem;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.nav__avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Measured pill box 1260-1408 x 42 tall, padding 10px 24px 10px 48px — the
+   oversized left padding is what clears the overlapping avatar. */
+.nav .pill--dark {
+  padding: 0.625rem 1.5rem 0.625rem 3rem;
+}
+
+/* Measured: a 20px white disc at x1280 y58 carrying an 11px plus — it
+   straddles the seam between the avatar ring (x1244) and the pill (x1260),
+   so it is offset 36px/12px inside the 46px ring. */
+.nav__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 2.25rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .nav__links { display: none; }
+}
+
+/* ---- Footer ---- */
+
+/* Measured dark band is rgb(23,23,23) = --ink, not --ink-deep. The inner
+   width matches the sections' 90rem container so the wordmark stays aligned
+   with section content above 1440px. */
+.footer {
+  padding-block: clamp(2rem, 6vw, 4rem) 2rem;
+  padding-inline: calc(max(0px, (100% - 90rem) / 2) + clamp(1.25rem, 4.24vw, 3.8rem));
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem 3rem;
+  margin-bottom: clamp(2rem, 6vw, 4rem);
+}
+
+.footer__cta-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.057em;
+  text-transform: uppercase;
+  color: var(--white-mute);
+}
+
+/* Measured Geist 600 38/44 at -1px, pure white, uppercase. */
+.footer__email {
+  display: inline-block;
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 3.168vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.158;
+  letter-spacing: -0.026em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.footer__email:hover { color: var(--lime); }
+
+/* Measured columns start at x 732 / 948 / 1164 — a uniform 216px pitch,
+   right-grouped within the footer's inner width. */
+.footer__columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 13.5rem));
+  margin-inline-start: auto;
+}
+
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Measured Geist 500 18/20 at -0.8px, pure white. */
+.footer__column a {
+  color: var(--white);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.111;
+  letter-spacing: -0.044em;
+}
+
+.footer__column a:hover { color: var(--lime); }
+
+/* Measured Geist 700 116px, line-height 92.5px, -3px. The registered mark
+   is a separate 28px node, so it is split out in Footer.jsx. */
+.footer__wordmark {
+  margin: 0 0 clamp(2rem, 6vw, 4rem);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 9.672vw, 7.25rem);
+  line-height: 0.798;
+  letter-spacing: -0.026em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.footer__wordmark-mark {
+  font-size: 0.241em;
+  font-weight: 600;
+  letter-spacing: -0.036em;
+  vertical-align: top;
+}
+
+/* Measured: "CREATED BY :" starts at x60 and the copyright at x720 — the
+   two sit on halves, not pushed to opposite edges. */
+.footer__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--grey-dark);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.057em;
+  text-transform: uppercase;
+  color: var(--white-mute);
+}
+
+/* The credit name itself is Geist 500 16/20, full white — not the muted
+   mono of the label beside it. */
+.footer__created a {
+  color: var(--white);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: -0.05em;
+  text-transform: none;
+}
+
+.footer__created a:hover { color: var(--lime); }

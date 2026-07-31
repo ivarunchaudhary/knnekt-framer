@@ -1,0 +1,158 @@
+/* Process — every rule scoped under .sec-process */
+
+.sec-process {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sec-process__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+/* ---- Lead: display headline on the left, a three-line intro on the right ----
+   Measured at 1440px (scripts/probe-range.mjs 6300 7160): the headline occupies
+   x32 w967 at y6375, and the intro block sits at x1023 w385 starting 7px lower.
+   That is a two-column row, not the stacked heading/paragraph this used to be. */
+
+.sec-process__lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24.0625rem; /* 385px */
+  align-items: start;
+  column-gap: clamp(1.5rem, 3.9vw, 3.5rem);
+  /* Header row y6293 -> headline y6375: ~130px between the mono row and the
+     display headline, of which `.sec-head` already contributes its own
+     bottom padding. */
+  margin-top: clamp(2.5rem, 7vw, 6.625rem);
+}
+
+.sec-process__heading {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 9.36vw, 5.875rem);
+  line-height: 1; /* measured 94px on 94px type */
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Measured 22px/500 on a 26.4px line at -1.3px — the same body style the hero
+   uses, not the smaller grey paragraph this was. The live copy is three
+   separate line boxes rather than one wrapped paragraph. */
+.sec-process__intro {
+  margin: 0.4375rem 0 0; /* headline y6375 -> intro y6382 */
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.836vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.059em;
+  color: var(--ink);
+}
+
+.sec-process__intro-line {
+  display: block;
+}
+
+/* ---- The four steps ----
+   Measured card boxes: x32 / 378 / 724 / 1070, each 338px wide (an 8px gap),
+   all sharing one top edge at y6509, on `background: #fff` with a 10px radius
+   and 48px 24px 32px padding.
+
+   The heights staircase — 243 / 267 / 291 / 317 — while every "STEP n" label
+   sits at the same y and each card's title+body are flush to its own bottom.
+   So the growth is a spacer between label and copy, not a downward offset of
+   the whole card (which is what this section used to do): 80px on the first
+   card, +24px for each card after it. */
+
+.sec-process__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem; /* measured 8px */
+  align-items: start;
+  margin-top: clamp(2rem, 4.7vw, 4.25rem);
+}
+
+.sec-process__step {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: 0.625rem; /* 10px */
+  padding: 3rem 1.5rem 2rem; /* 48px 24px 32px */
+}
+
+/* --step-index is set per card in Process.jsx. */
+.sec-process__spacer {
+  min-height: calc(5rem + var(--step-index) * 1.5rem);
+  flex: 1 1 auto;
+}
+
+/* Measured: each label's right edge lands exactly on its card's content edge
+   (306+40=346 against 32+338-24; and the same for the other three), so the
+   label is right-aligned in the card, not left-aligned with the copy below. */
+.sec-process__num {
+  align-self: flex-end;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.75rem; /* 12px */
+  /* Measured: 12px Geist 500 sets line-height 14.4px live (1.2), not normal. */
+  line-height: 1.2;
+  /* Measured +0.5px. This is the one label on the page with positive tracking,
+     so it must not pick up the negative default the rest of the type uses. */
+  letter-spacing: 0.0417em;
+  color: var(--grey-dark);
+}
+
+.sec-process__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.25rem; /* 20px */
+  /* Measured: 20px Geist 600 sets line-height 24px live (1.2), not normal. */
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.sec-process__body {
+  margin: 0.5rem 0 0; /* title bottom 6675 -> body top 6683 */
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.3; /* 18.2/14 */
+  letter-spacing: -0.0357em;
+  color: var(--grey-dark);
+}
+
+@media (max-width: 900px) {
+  .sec-process__lead {
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+  }
+
+  .sec-process__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The staircase only reads across a single row. Once the cards wrap, equal
+     heights are the honest layout. */
+  .sec-process__spacer {
+    min-height: 2.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .sec-process__steps {
+    grid-template-columns: 1fr;
+  }
+
+  .sec-process__step {
+    padding: 2rem 1.25rem 1.5rem;
+  }
+
+  .sec-process__spacer {
+    min-height: 1.5rem;
+  }
+}

@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+
+# Measurement harness output — regenerate with scripts/capture-replica.mjs
+scripts/replica-specs.json
+scripts/replica-full.png

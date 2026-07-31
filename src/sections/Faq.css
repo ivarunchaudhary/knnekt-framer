@@ -1,0 +1,150 @@
+/* Faq — every rule scoped under .sec-faq */
+
+.sec-faq {
+  /* Card background measured as literal rgb(255,255,255) on the live site —
+     distinct from --paper (#EDEDED) and not covered by any listed token, so
+     it is scoped locally here rather than hardcoded inline. */
+  --faq-card-bg: #fff;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sec-faq__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* Two-column layout: blurb (x=32) left, accordion (x=668, cards 760px wide)
+   right — measured on the live page at 1440. The accordion's fixed max-width
+   below is what actually reproduces its 760px card width; the grid's first
+   track just gives the blurb its own column and absorbs the remaining
+   space. */
+.sec-faq__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 47.5rem);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  padding-top: clamp(1rem, 3vw, 2rem);
+}
+
+.sec-faq__blurb p {
+  max-width: 20rem;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.836vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.sec-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.sec-faq__item {
+  background: var(--faq-card-bg);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+.sec-faq__question {
+  margin: 0;
+  font: inherit;
+}
+
+.sec-faq__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 2rem clamp(1.25rem, 3vw, 2rem);
+  background: none;
+  border: none;
+  margin: 0;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.sec-faq__trigger:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.sec-faq__trigger-text {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.2;
+  letter-spacing: -0.056em;
+  /* Measured rgb(10,10,10) — one of the few places the live site really
+     does use the deeper ink, so it is not part of the --ink sweep. */
+  color: var(--ink-deep);
+}
+
+.sec-faq__trigger-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--grey-dark);
+}
+
+.sec-faq__panel {
+  will-change: height;
+}
+
+.sec-faq__panel[hidden] {
+  display: none;
+}
+
+.sec-faq__answer {
+  margin: 0;
+  padding: 0 clamp(1.25rem, 3vw, 2rem) 1.75rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.32vw, 1rem);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--grey-dark);
+}
+
+@media (max-width: 720px) {
+  .sec-faq__body {
+    grid-template-columns: 1fr;
+  }
+
+  .sec-faq__blurb p {
+    max-width: none;
+  }
+
+  .sec-faq__trigger {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .sec-faq__answer {
+    padding: 0 1.25rem 1.5rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .sec-faq__trigger {
+    padding: 1.25rem 1rem;
+  }
+
+  .sec-faq__answer {
+    padding: 0 1rem 1.25rem;
+  }
+}

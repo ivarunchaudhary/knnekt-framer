@@ -1,0 +1,155 @@
+/* Difference — every rule scoped under .sec-difference */
+
+/* Measured at 1440px: every text node in this section sits on a dark
+   surface (headline rgb(221,221,221) = --block, left column rgb(255,255,255)
+   = pure white/--white, right column rgb(205,255,113) = --lime). An earlier
+   brief incorrectly called this a light/paper section — the section root is
+   dark, matching the same dark-band convention used by MarqueeStrip,
+   ScoreCta, and Trust's dark band. The capture's measured background is
+   rgb(23,23,23) = --ink, not --ink-deep (#0A0A0A) — see final-findings.md
+   "shared context: the page-wide dark-token error". --paper (#EDEDED) is a
+   surface colour and reads as dull grey against --ink, so left-column text
+   here uses --white, not --paper. */
+.sec-difference {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.sec-difference__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4.3vw, 3.875rem);
+  padding-block: clamp(0.5rem, 2vw, 1rem) clamp(2rem, 8.06vw, 7.25rem);
+}
+
+/* Difference has neither subtitle nor quip — only `[04]` in the SectionHeader
+   row. The live page centres that lone index instead of the usual
+   left-index/right-quip layout.
+   .sec-head is now `display: flex; justify-content: space-between` (it was a
+   grid when this override was first written). With a single child and no
+   siblings to space between, `space-between` collapses to flex-start, so the
+   index sits at the left edge instead of centred. The fix for a flex row with
+   one item is `justify-content: center`: measured [04] sits at x705/w30 —
+   dead centre of the 1440 viewport. */
+.sec-difference .sec-head {
+  justify-content: center;
+  /* Shared .sec-head defaults to --ink, sized for light surfaces. This
+     section's header row (just the [04] index) sits on the dark surface, and
+     text on dark surfaces measures pure white, not --paper. */
+  color: var(--white);
+}
+
+/* Display headline — the section's own <h2>, rendered below the SectionHeader
+   row, not inside it. Measured at 1440px: 94px/700/centre, colour
+   rgb(221,221,221) = --block, because this section sits on the dark
+   (--ink) surface. */
+.sec-difference__headline {
+  margin: 0 auto;
+  max-width: 62ch;
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 10.8vw, 5.875rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--block);
+  text-align: center;
+}
+
+/* ---- Table ---- */
+
+.sec-difference__table-scroll {
+  overflow-x: auto;
+  margin-top: clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.sec-difference__table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.sec-difference__caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sec-difference__head {
+  padding-block: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 2.4vw, 0.875rem);
+  letter-spacing: -0.057em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--block);
+}
+
+/* Measured: "OTHER AGENCIES" is fw 700, "KONNEKT" is fw 500 — the two
+   column headers do not share a weight on the live site. */
+.sec-difference__head--other {
+  text-align: left;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.sec-difference__head--knnekt {
+  text-align: right;
+  font-weight: 500;
+  color: var(--lime);
+}
+
+.sec-difference__cell {
+  padding-block: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 2.4vw, 0.875rem);
+  font-weight: 500;
+  letter-spacing: -0.057em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--block);
+}
+
+.sec-difference__cell--other {
+  text-align: left;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.sec-difference__cell--knnekt {
+  text-align: right;
+  color: var(--lime);
+}
+
+.sec-difference__check {
+  display: inline-block;
+  margin-right: 0.5em;
+  color: var(--lime);
+}
+
+@media (max-width: 720px) {
+  .sec-difference__table {
+    min-width: 560px;
+  }
+}
+
+@media (max-width: 390px) {
+  .sec-difference__headline {
+    letter-spacing: -0.02em;
+  }
+
+  .sec-difference__table {
+    min-width: 460px;
+  }
+
+  .sec-difference__head,
+  .sec-difference__cell {
+    padding-block: 0.6rem;
+  }
+}

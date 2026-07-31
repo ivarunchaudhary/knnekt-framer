@@ -1,0 +1,22 @@
+/* MarqueeStrip — every rule scoped under .sec-marquee-strip */
+
+.sec-marquee-strip {
+  width: 100%;
+}
+
+.sec-marquee-strip .marquee {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.sec-marquee-strip .marquee__item {
+  font-size: clamp(0.85rem, 1.92vw, 1rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 390px) {
+  .sec-marquee-strip .marquee__item {
+    padding-block: 0.65rem;
+  }
+}

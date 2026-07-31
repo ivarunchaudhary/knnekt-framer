@@ -1,0 +1,251 @@
+/* Trust — every rule scoped under .sec-trust */
+
+.sec-trust {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sec-trust__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* ---- Lead: display headline left, supporting line right ----
+   Measured at 1440 (scripts/probe-range.mjs 7180 7980): the headline occupies
+   x32 w837 at y7148 over two lines, and the supporting copy sits at x893 w515
+   as two separate line boxes. */
+
+.sec-trust__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32.1875rem; /* 515px */
+  align-items: start;
+  column-gap: clamp(1.5rem, 3.9vw, 3.5rem);
+  padding-top: clamp(2.5rem, 7vw, 6.625rem);
+}
+
+.sec-trust__heading {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7.8vw, 5.875rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Measured 22px/500 on 26.4px at -1.3px — the shared body style, in --ink,
+   not the smaller grey paragraph this used to be. */
+.sec-trust__body {
+  margin: 0.4375rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.836vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.059em;
+  color: var(--ink);
+}
+
+.sec-trust__body-line {
+  display: block;
+}
+
+/* ---- The card row ----
+   Measured: three 453px columns at x32 / x493 / x955 with ~8px gaps, each card
+   white with a 10px radius. Columns 1 and 3 are single 580px-tall cards;
+   column 2 splits into a 430px card and a 142px stats card 8px below it —
+   430 + 8 + 142 = 580, so all three columns end level.
+
+   This replaces the earlier single-column reading of the section, which came
+   from a capture that recorded the text positions but not the card boxes. */
+
+.sec-trust__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: stretch;
+  margin-top: clamp(1.5rem, 4.6vw, 4.1875rem);
+}
+
+.sec-trust__card {
+  background: var(--white);
+  border-radius: 0.625rem; /* 10px */
+}
+
+/* Column 1: the portrait fills its card edge to edge, no padding. */
+.sec-trust__portrait-card {
+  overflow: hidden;
+  min-height: 22rem;
+}
+
+.sec-trust__portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 453 / 580;
+  object-fit: cover;
+}
+
+/* Column 2 is itself a stack, so its two cards together match the height of
+   the single cards either side. */
+.sec-trust__lead-col {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.sec-trust__lead {
+  display: flex;
+  flex-direction: column;
+  padding: 3.5rem 1.5rem 2rem; /* measured 56px 24px 32px */
+}
+
+/* ---- Overlapping avatar chips ----
+   Measured: five 36px circles at x517/539/561/583/605 — a 22px pitch, so each
+   overlaps the one before by 14px. */
+
+.sec-trust__avatars {
+  display: flex;
+  align-items: center;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sec-trust__avatar {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--block);
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+.sec-trust__avatars li + li {
+  margin-left: -0.875rem; /* 36px box on a 22px pitch */
+}
+
+.sec-trust__statement {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.sec-trust__lead-body {
+  margin: 1.5rem 0 0; /* statement bottom 7518 -> body top 7542 */
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.2;
+  letter-spacing: -0.056em;
+  color: var(--grey);
+}
+
+/* ---- Stats: two per row — the first pair closes out the lead card, the
+   second pair fills the short card beneath it. ---- */
+
+.sec-trust__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 2rem;
+}
+
+.sec-trust__stats-card {
+  padding: 2rem 1.5rem; /* measured 32px 24px */
+}
+
+.sec-trust__stats-card .sec-trust__stats {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.sec-trust__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.sec-trust__stat-value {
+  text-align: center;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.875rem; /* 30px */
+  line-height: 1; /* measured 30px on 30px type */
+  letter-spacing: -0.0633em;
+  /* Measured rgb(10,10,10), like the other counter figures. */
+  color: var(--ink-deep);
+}
+
+.sec-trust__stat-label {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  /* Measured: 14px Geist Mono sets line-height 21px live (1.5), not normal. */
+  line-height: 1.5;
+  letter-spacing: -0.057em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* Column 3: the founder story. */
+.sec-trust__story {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 3.5rem 1.5rem 1.5rem; /* measured 56px 24px 24px */
+}
+
+.sec-trust__story p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.836vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.059em;
+  color: var(--ink);
+}
+
+@media (max-width: 1080px) {
+  .sec-trust__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sec-trust__story {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .sec-trust__hero,
+  .sec-trust__row {
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+  }
+
+  .sec-trust__story {
+    grid-column: 1;
+  }
+
+  .sec-trust__lead,
+  .sec-trust__story {
+    padding: 2rem 1.25rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .sec-trust__stats {
+    grid-template-columns: 1fr;
+  }
+}

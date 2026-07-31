@@ -1,0 +1,156 @@
+/* Field — every rule scoped under .sec-field */
+
+.sec-field {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sec-field__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* ---- Lead: display headline + intro body ----
+   Header row measured at y=8196, headline at y=8326 — the same ~130px gap
+   as Process/Trust. `.sec-head` contributes 3rem top + 1.5rem bottom
+   padding; match Process/Trust's mechanism and add the remaining ~106px
+   here as margin-top on the lead block, rather than inventing a sixth
+   mechanism for this one concept. */
+
+.sec-field__lead {
+  margin-top: clamp(2.5rem, 7vw, 6.625rem);
+}
+
+.sec-field__heading {
+  margin: 0 0 clamp(0.75rem, 2vw, 1.25rem);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 9.6vw, 5.875rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-field__intro {
+  max-width: 55rem;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1rem, 1.836vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+/* ---- Posts ----
+   Measured at 1440 (scripts/probe-range.mjs 8400 9400): three image cards all
+   sharing one top edge at y8478, at x32 w584 / x626 w386 / x1022 w386 — so the
+   tracks are 584:386:386 with a 10px gap inside the 1376px inner width.
+
+   The cards have *different* heights (512 / 468 / 326), and each post's meta
+   row sits 10px under its own image. That is what produces the descending
+   diagonal: it is a consequence of the artwork, not a layout offset. The
+   per-item margin-top cascade this section used to carry was standing in for
+   the missing images and is now gone. */
+
+.sec-field__posts {
+  display: grid;
+  grid-template-columns: 584fr 386fr 386fr;
+  gap: clamp(1.5rem, 3vw, 3rem) 0.625rem;
+  align-items: start;
+  margin-top: clamp(2.5rem, 8vw, 5rem);
+}
+
+.sec-field__post {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0.625rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sec-field__post-media {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  /* Measured render boxes, per post. */
+  aspect-ratio: 584 / 512;
+  margin-bottom: 0.625rem; /* image bottom 8990 -> meta row 9000 */
+  object-fit: cover;
+  border-radius: 0.3125rem; /* 5px */
+  background: var(--ink-deep);
+}
+
+.sec-field__post:nth-child(2) .sec-field__post-media { aspect-ratio: 386 / 468; }
+.sec-field__post:nth-child(3) .sec-field__post-media { aspect-ratio: 386 / 326; }
+
+.sec-field__post-num {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: clamp(0.75rem, 1.176vw, 0.875rem);
+  line-height: 1.5;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: var(--grey-dark);
+}
+
+.sec-field__post-title {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  line-height: 1.2;
+  letter-spacing: -0.056em;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.sec-field__post-tag {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
+  line-height: 1.4;
+  letter-spacing: -0.05em;
+  color: var(--grey);
+  text-align: right;
+}
+
+.sec-field__post:hover .sec-field__post-title,
+.sec-field__post:focus-visible .sec-field__post-title {
+  color: var(--grey-dark);
+  text-decoration: underline;
+}
+
+.sec-field__post:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  .sec-field__posts {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Stacked, every card gets the same shape — the differing heights only
+     mean anything when the three sit side by side. */
+  .sec-field__post-media,
+  .sec-field__post:nth-child(2) .sec-field__post-media,
+  .sec-field__post:nth-child(3) .sec-field__post-media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 390px) {
+  .sec-field__post {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .sec-field__post-tag {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}

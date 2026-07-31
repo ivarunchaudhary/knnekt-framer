@@ -1,0 +1,173 @@
+/* Proof — every rule scoped under .sec-proof */
+
+.sec-proof {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sec-proof__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+/* ---- Headline ---- */
+/* 94px display headline, two lines (measured header row at 1775, headline
+   starting ~1850) — the standard scale used across sections (Metrics' 62px
+   is the one exception). */
+
+.sec-proof__headline {
+  display: flex;
+  flex-direction: column;
+  margin: clamp(1.5rem, 4vw, 2.8rem) 0 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 7.56vw, 5.875rem);
+  line-height: 0.97;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+/* ---- "What to expect" label + intro blurb ---- */
+/* The live site carries a short "// WHAT TO EXPECT" mono label directly
+   above the blurb paragraph (measured y=2165, x=32, 14px Geist Mono). */
+
+.sec-proof__expect {
+  display: block;
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  /* Measured: line-height: normal -> 21px (14px Geist Mono = 1.5). */
+  line-height: 1.5;
+  letter-spacing: -0.057em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-proof__blurb {
+  max-width: 46ch;
+  margin: clamp(0.75rem, 2vw, 1.25rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.sec-proof__blurb p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.92vw, 1.15rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--grey-dark);
+}
+
+/* ---- Grid ---- */
+
+.sec-proof__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 3vw, 2.5rem);
+  row-gap: clamp(2.5rem, 7vw, 5rem);
+}
+
+/* ---- Tile ---- */
+
+.sec-proof__tile {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sec-proof__tile:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* Ruler tick-mark motif: major ticks (full strip) + minor ticks (bottom
+   half), both drawn as repeating gradients — no image asset involved. */
+.sec-proof__tile-ruler {
+  display: block;
+  height: 14px;
+  margin-bottom: 0.6rem;
+  background-repeat: repeat-x;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      var(--ink) 0 1.5px,
+      transparent 1.5px 40px
+    ),
+    repeating-linear-gradient(
+      to right,
+      var(--grey) 0 1px,
+      transparent 1px 8px
+    );
+  background-position: top left, bottom left;
+  background-size: 100% 14px, 100% 7px;
+}
+
+.sec-proof__tile-media {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  aspect-ratio: 1.08 / 1;
+  background: var(--block);
+}
+
+.sec-proof__tile-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.sec-proof__tile:hover .sec-proof__tile-img {
+  transform: scale(1.035);
+}
+
+.sec-proof__tile-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: clamp(0.85rem, 2vw, 1.25rem);
+}
+
+.sec-proof__tile-name,
+.sec-proof__tile-num {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 2.52vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+}
+
+/* Measured: (01)/(02)/(03) are rgb(23,23,23) = --ink, the same colour as the
+   case name beside them — not --grey. */
+.sec-proof__tile-num {
+  color: var(--ink);
+}
+
+/* KHOJ (third tile, odd count) sits alone in a fresh grid row at column 1 —
+   the live site's exact behaviour, reproduced here by simply leaving a
+   two-column auto-flow grid to place it. */
+
+@media (max-width: 720px) {
+  .sec-proof__grid {
+    grid-template-columns: 1fr;
+    row-gap: clamp(2rem, 8vw, 3rem);
+  }
+}
+
+@media (max-width: 390px) {
+  .sec-proof__tile-ruler {
+    height: 12px;
+  }
+
+  .sec-proof__blurb {
+    max-width: 100%;
+  }
+}
