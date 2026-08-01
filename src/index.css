@@ -541,3 +541,14 @@ body {
 }
 
 .footer__created a:hover { color: var(--lime); }
+
+/* Replaces the removed "created by" credit; same row, same type. */
+.footer__tagline {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.057em;
+  text-transform: uppercase;
+  color: var(--white-mute);
+}
