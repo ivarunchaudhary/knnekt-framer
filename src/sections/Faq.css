@@ -21,16 +21,42 @@
    below is what actually reproduces its 760px card width; the grid's first
    track just gives the blurb its own column and absorbs the remaining
    space. */
+/* Was missing entirely, so the h2 fell back to the browser default and the two
+   lines ran together as "Straightanswers." — same display scale as [01]/[08]. */
+.sec-faq__headline {
+  margin: clamp(1.5rem, 4vw, 2.8rem) 0 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 9.36vw, 5.875rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-faq__headline-line { display: block; }
+
 .sec-faq__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 47.5rem);
   gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: start;
+  align-items: stretch;
   padding-top: clamp(1rem, 3vw, 2rem);
 }
 
+/* The rail cell stretches with the row; the inner wrapper sticks inside it,
+   which is the only arrangement where a sticky column actually has room to
+   travel. Clears the nav. */
+.sec-faq__rail-inner {
+  position: sticky;
+  top: clamp(5.5rem, 11vh, 7.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  max-width: 22rem;
+}
+
 .sec-faq__blurb p {
-  max-width: 20rem;
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 500;
@@ -39,6 +65,89 @@
   letter-spacing: -0.04em;
   color: var(--ink);
 }
+
+/* ---- Ask card ---- */
+/* Sits under the blurb so the rail carries something for the full height of
+   the accordion. Kept as a bare block on --paper, not another white card —
+   the six questions opposite already own that treatment. */
+
+.sec-faq__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.sec-faq__aside-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.sec-faq__aside-body {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  letter-spacing: -0.035em;
+  color: var(--grey-dark);
+}
+
+.sec-faq__aside-faces {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.sec-faq__avatars { display: flex; }
+
+.sec-faq__avatar {
+  width: 1.875rem;
+  height: 1.875rem;
+  margin-left: -0.5rem;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--block);
+}
+
+.sec-faq__avatar:first-child { margin-left: 0; }
+
+.sec-faq__aside-note {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.sec-faq__aside-cta {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sec-faq__aside-cta:hover { background: var(--ink); color: var(--white); }
+
+.sec-faq__aside-cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 .sec-faq__list {
   display: flex;
@@ -121,13 +230,24 @@
   color: var(--grey-dark);
 }
 
+/* Single column: nothing to stick to, and the ask-card reads better after the
+   questions than wedged between the blurb and the first one. */
 @media (max-width: 720px) {
   .sec-faq__body {
     grid-template-columns: 1fr;
   }
 
-  .sec-faq__blurb p {
+  .sec-faq__rail { display: contents; }
+
+  .sec-faq__rail-inner {
+    position: static;
+    display: contents;
     max-width: none;
+  }
+
+  .sec-faq__aside {
+    order: 1;
+    margin-top: clamp(1.5rem, 5vw, 2.25rem);
   }
 
   .sec-faq__trigger {

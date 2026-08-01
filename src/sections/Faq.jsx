@@ -9,7 +9,7 @@ import './Faq.css'
 const EASE = [0.22, 1, 0.36, 1]
 
 export default function Faq() {
-  const { index, subtitle, quip, blurb, items } = content.faq
+  const { index, subtitle, quip, headline, blurb, aside, items } = content.faq
   const [openIndex, setOpenIndex] = useState(null)
   const reduced = useReducedMotion()
   const baseId = useId()
@@ -19,12 +19,50 @@ export default function Faq() {
       <div className="sec-faq__inner">
         {/* No display headline here — the quip is the section's only heading
             text (see header-contract.md). */}
-        <SectionHeader index={index} subtitle={subtitle} quip={quip} quipAs="h2" />
+        <SectionHeader index={index} subtitle={subtitle} quip={quip} />
+
+        <Reveal as="h2" variant="rise" className="sec-faq__headline">
+          {headline.map(line => (
+            <span className="sec-faq__headline-line" key={line}>{line}</span>
+          ))}
+        </Reveal>
 
         <div className="sec-faq__body">
-          <Reveal variant="fade" className="sec-faq__blurb">
-            <p>{blurb}</p>
-          </Reveal>
+          {/* The rail cell stretches to the accordion's height; the inner
+              wrapper is what sticks, so the blurb and ask-card travel with
+              the questions instead of stranding an empty column. */}
+          <div className="sec-faq__rail">
+            <div className="sec-faq__rail-inner">
+              <Reveal variant="fade" className="sec-faq__blurb">
+                <p>{blurb}</p>
+              </Reveal>
+
+              <Reveal variant="fade" className="sec-faq__aside">
+                <span className="sec-faq__aside-label">{aside.label}</span>
+                <p className="sec-faq__aside-body">{aside.body}</p>
+
+                <span className="sec-faq__aside-faces">
+                  <span className="sec-faq__avatars" aria-hidden="true">
+                    {aside.avatars.map(src => (
+                      <img
+                        className="sec-faq__avatar"
+                        src={src}
+                        alt=""
+                        key={src}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ))}
+                  </span>
+                  <span className="sec-faq__aside-note">{aside.avatarsNote}</span>
+                </span>
+
+                <a className="sec-faq__aside-cta" href={aside.cta.href}>
+                  {aside.cta.label} <span aria-hidden="true">→</span>
+                </a>
+              </Reveal>
+            </div>
+          </div>
 
           <Reveal variant="stagger" className="sec-faq__list">
             {items.map((item, i) => {
@@ -58,7 +96,9 @@ export default function Faq() {
                       className="sec-faq__panel"
                       hidden={!isOpen}
                     >
-                      <p className="sec-faq__answer">{item.a}</p>
+                      {item.a.map(para => (
+                        <p className="sec-faq__answer" key={para}>{para}</p>
+                      ))}
                     </section>
                   ) : (
                     <motion.section
@@ -72,7 +112,9 @@ export default function Faq() {
                       transition={{ duration: 0.4, ease: EASE }}
                       style={{ overflow: 'hidden' }}
                     >
-                      <p className="sec-faq__answer">{item.a}</p>
+                      {item.a.map(para => (
+                        <p className="sec-faq__answer" key={para}>{para}</p>
+                      ))}
                     </motion.section>
                   )}
                 </RevealItem>
