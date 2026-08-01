@@ -74,12 +74,13 @@
   padding-inline: clamp(1.25rem, 4vw, 2rem);
 }
 
+/* Three eyebrows now, not two: studio, role, location. */
 .sec-hero__eyebrows {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  padding-bottom: clamp(1rem, 1.667vw, 1.5rem); /* 220 -> 244 */
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .sec-hero__eyebrow {
@@ -91,39 +92,27 @@
   color: var(--ink);
 }
 
-/* Measured: the live node spans x 725-1408 (683px) with text-align:start —
-   a wide right-hand cell whose text starts at 725, not a shrink-wrapped
-   right-aligned label. Letting it flex-grow overshot the other way (text at
-   x=257), so the cell is pinned to the measured 683px and pushed right; its
-   text then starts at 1408-683=725 as measured. */
-.sec-hero__eyebrow--right {
-  flex: 0 0 auto;
-  width: min(47.43vw, 683px);
-  margin-inline-start: auto;
-  /* Measured text-align: right — the copy is flush to the container's right
-     edge at 1408, not run on from the cell's left edge at 725. */
-  text-align: right;
-}
+.sec-hero__eyebrow--right { text-align: right; }
 
 /* ---- Headline + ghost ---- */
 
 .sec-hero__headline-wrap {
   position: relative;
-  margin-bottom: clamp(3rem, 10.07vw, 9.0625rem); /* 415 -> 564 */
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
 }
 
+/* Sits clear beneath the headline rather than behind it. With a three-line
+   display headline there is no clean band to watermark across — overlapping
+   it ran the mantra straight through "FRIEND.". */
 .sec-hero__ghost {
   position: absolute;
   z-index: 0;
   inset-inline: 0;
-  top: clamp(6rem, 13.472vw, 12.125rem);
+  top: calc(100% + 0.25rem);
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: clamp(1.5rem, 3.334vw, 2.5rem);
-  /* Measured live: 40px type on a 46px line box (1.15), letter-spacing -1.8px
-     (-0.045em), and the rotating container itself carried opacity 0.0986 —
-     the fade lives on the wrapper, not on a lighter ink colour. */
   line-height: 1.15;
   letter-spacing: -0.045em;
   text-transform: uppercase;
@@ -134,156 +123,217 @@
   user-select: none;
 }
 
-/* The headline is set to FILL the container, not to a fixed size.
-   getComputedStyle reports 63.499px/-6px on the live element, but the rendered
-   glyph run measures 1189 at 1280, 1349 at 1440 and 1353 at 1920 — always the
-   container width less ~27px — while its box height moves 150 -> 171 in the
-   same ratio. That is a fit-to-width scale on top of the declared size, and
-   taking the declared 63.499px literally left our headline 240px short of the
-   container with the right half of the line empty.
-
-   Reproduced here as a computed font-size instead of a transform, which lands
-   the same rendered width without scaling stroke weights independently:
-   the string lays out at 17.385px of advance per 1px of font-size (20.787
-   natural, less 0.0945em of tracking over its 36 characters), so filling a
-   (100vw - 64 - 30) container needs 5.752vw - 5.5px, capped at 4.83rem once
-   the container itself caps at 90rem. line-height and letter-spacing stay
-   relative so both scale with it. */
+/* Three display lines rather than the single fitted line the Framer hero had.
+   Sized to fill the copy column at the same weight and tracking. */
 .sec-hero__headline {
   position: relative;
   z-index: 1;
-  /* Reserves exactly the ® plus its ~10px gap (live: glyphs end 1381, mark
-     at 1391). Any wider and the fitted headline wraps to a second line. */
-  padding-inline-end: 1.6875rem;
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: max(2.25rem, min(4.83rem, calc(5.752vw - 5.5px)));
-  line-height: 2.2047; /* 140/63.499 */
-  letter-spacing: -0.0945em;
+  font-size: clamp(2.5rem, 7.6vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
   text-transform: uppercase;
   color: var(--ink);
 }
 
-/* The trademark mark: measured fs 28/fw 600 beside the 63px headline —
-   28/63 of the headline's own clamp, so it keeps the same ratio at every
-   viewport instead of inheriting the 63px display size. */
-/* Measured: the mark is flush to the container's right edge at every width
-   (x1391 of 1408 at 1440, x1231 of 1248 at 1280, x1633 of 1650 at 1920) while
-   the headline's glyphs end ~1136 — it is an anchor on the right edge of the
-   line, not a character trailing "FRIEND.". Rendering it inline hugged the
-   text and left the right half of the headline row visually empty.
-   fs 28/fw 600 on a 40px line box, ls -1px. */
+.sec-hero__headline-line { display: block; }
+
 .sec-hero__headline-mark {
-  position: absolute;
-  top: 0;
-  right: 0;
+  display: inline-block;
+  margin-left: 0.12em;
   font-weight: 600;
-  font-size: clamp(1rem, 2.333vw, 1.75rem);
-  line-height: 1.4286; /* 40/28 */
+  font-size: 0.28em;
   letter-spacing: -0.036em;
   text-transform: none;
+  vertical-align: top;
 }
 
-/* ---- Body + disciplines row ---- */
+/* ---- Supporting copy ---- */
 
-.sec-hero__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem 2rem;
+.sec-hero__subhead {
+  margin: 0 0 1.25rem;
+  max-width: 34ch;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2.1vw, 1.625rem);
+  line-height: 1.25;
+  letter-spacing: -0.05em;
+  color: var(--ink);
 }
 
 .sec-hero__body {
-  flex: 1 1 32rem;
-  max-width: 78rem;
-  /* Measured: the row's two columns do not share a top edge — the disciplines
-     start at y564 and the body at y599. */
-  margin: clamp(0px, 2.431vw, 2.1875rem) 0 0;
+  margin: 0 0 2rem;
+  max-width: 58ch;
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: clamp(1rem, 1.834vw, 1.375rem);
-  line-height: 1.2;
-  letter-spacing: -0.06em;
+  line-height: 1.25;
+  letter-spacing: -0.055em;
+  color: var(--grey-dark);
+}
+
+.sec-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.sec-hero__link {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.2s ease;
+}
+
+.sec-hero__link:hover { opacity: 0.7; }
+
+.sec-hero__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.sec-hero__note {
+  margin: 1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.057em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* ---- Copy + sample readout ---- */
+
+/* The row starts below the ghost's band — the headline wrap's bottom margin
+   already clears it — so the watermark never runs under the opaque card. */
+.sec-hero__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.sec-hero__panel {
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  border-radius: var(--r-card);
+  background: var(--white);
+  box-shadow: 0 18px 48px rgba(10, 10, 10, 0.07);
+}
+
+.sec-hero__panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.sec-hero__panel-label,
+.sec-hero__panel-flag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.sec-hero__panel-flag { text-align: right; max-width: 6rem; }
+
+.sec-hero__panel-score {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
   color: var(--ink);
 }
 
-.sec-hero__disciplines {
-  flex: 0 0 auto;
+.sec-hero__panel-score small {
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--grey);
+}
+
+.sec-hero__pillars {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding-block: 1.5rem;
+}
+
+.sec-hero__pillar {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-/* Measured: every row's number starts at the same x (1294) and every row's
-   label starts at the same x (1319-1322) — a left-aligned two-column layout,
-   not the flex-end block this used to be (which flushed each row's *right*
-   edge, giving a ragged left edge instead). The number gets a fixed
-   min-width so the label column lines up across rows without needing a
-   shared grid track. */
-.sec-hero__discipline {
-  display: flex;
-  align-items: baseline;
-  justify-content: flex-start;
-  gap: 0.25rem;
-}
-
-.sec-hero__discipline-num {
-  min-width: 1.75rem;
+.sec-hero__pillar-value {
   font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: clamp(0.65rem, 1vw, 0.75rem);
-  line-height: 1.2;
-  letter-spacing: 0.0417em;
-  color: var(--grey-dark);
-  text-align: left;
-}
-
-.sec-hero__discipline-label {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: clamp(0.85rem, 1.5vw, 1.125rem);
-  line-height: 1.2;
-  letter-spacing: -0.056em;
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
   color: var(--ink);
 }
 
-@media (max-width: 720px) {
-  /* Below this point the headline wraps to 2+ lines; the 2.222 ratio
-     measured live at 1440px (single line) would look broken here, so drop
-     back to the tight value this section always used before. */
-  .sec-hero__headline {
-    line-height: 1;
-  }
-
-  .sec-hero__row {
-    flex-direction: column;
-  }
-
-  .sec-hero__disciplines {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 1rem 1.5rem;
-  }
-
-  .sec-hero__discipline {
-    justify-content: flex-start;
-  }
-
-  .sec-hero__ghost {
-    text-align: left;
-  }
+.sec-hero__pillar-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 7.5rem;
+  border-radius: var(--r-tag);
+  background: var(--block);
+  overflow: hidden;
 }
 
-@media (max-width: 390px) {
-  .sec-hero__headline-wrap {
-    margin-bottom: clamp(2.5rem, 14vw, 5rem);
-  }
+/* Lime fill, ink cap: the "filled" signal the score itself uses. */
+.sec-hero__pillar-fill {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  border-radius: var(--r-tag);
+  background: linear-gradient(180deg, var(--lime), color-mix(in srgb, var(--lime) 60%, var(--paper)));
+  border-top: 2px solid var(--ink);
+}
 
-  .sec-hero__glow--lime,
-  .sec-hero__glow--blue {
-    width: 80vw;
-    height: 80vw;
-  }
+.sec-hero__pillar-label {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--grey);
+}
+
+.sec-hero__panel-note {
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  color: var(--grey-dark);
+}
+
+@media (max-width: 900px) {
+  .sec-hero__eyebrow--right { text-align: left; }
+  .sec-hero__ghost { text-align: left; }
+  /* Stacked, the card follows the CTAs rather than crowding them. */
+  .sec-hero__row { grid-template-columns: 1fr; }
+  .sec-hero__panel { margin-top: 2.5rem; }
 }

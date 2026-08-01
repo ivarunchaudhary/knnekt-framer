@@ -220,3 +220,15 @@
     letter-spacing: -0.02em;
   }
 }
+
+/* Supporting line under the display headline, from the HTML. */
+.sec-pillars__blurb {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  max-width: 62ch;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.836vw, 1.375rem);
+  line-height: 1.25;
+  letter-spacing: -0.055em;
+  color: var(--grey-dark);
+}

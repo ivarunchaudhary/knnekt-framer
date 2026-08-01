@@ -26,10 +26,17 @@ export default function Nav() {
       <ul className="nav__links">
         {links.map(link => (
           <li key={link.href}>
-            <a href={link.href} className="nav__link">
-              {link.label}
-              <sup className="nav__num">{link.num}</sup>
-            </a>
+            {link.href.startsWith('#') ? (
+              <a href={link.href} className="nav__link">
+                {link.label}
+                <sup className="nav__num">{link.num}</sup>
+              </a>
+            ) : (
+              <Link to={link.href} className="nav__link">
+                {link.label}
+                <sup className="nav__num">{link.num}</sup>
+              </Link>
+            )}
           </li>
         ))}
       </ul>

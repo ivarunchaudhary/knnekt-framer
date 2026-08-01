@@ -17,15 +17,17 @@ describe('Nav', () => {
     expect(screen.getByText(/KNNEKT/i)).toBeInTheDocument()
   })
 
-  it('links Book a Call to cal.com', () => {
+  it('links the CTA to the Readiness Score', () => {
     renderNav()
-    const cta = screen.getByRole('link', { name: /book a call/i })
-    expect(cta).toHaveAttribute('href', 'https://cal.com/knnekt-studio-c2igyl/30min')
+    const cta = screen.getByRole('link', { name: /take the score/i })
+    expect(cta).toHaveAttribute('href', '/readiness-score')
   })
 
-  it('opens the booking link in a new tab safely', () => {
+  // The CTA used to be an external cal.com booking link. It now points at a
+  // route on this site, so it must NOT open in a new tab.
+  it('keeps the CTA in the same tab', () => {
     renderNav()
-    const cta = screen.getByRole('link', { name: /book a call/i })
-    expect(cta).toHaveAttribute('rel', expect.stringContaining('noopener'))
+    const cta = screen.getByRole('link', { name: /take the score/i })
+    expect(cta).not.toHaveAttribute('target')
   })
 })

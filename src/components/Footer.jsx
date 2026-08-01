@@ -3,7 +3,7 @@ import content from '../content.js'
 const MARK = '®'
 
 export default function Footer() {
-  const { ctaLabel, email, wordmark, columns, createdBy, copyright } = content.footer
+  const { ctaLabel, email, wordmark, tagline, columns, copyright } = content.footer
 
   return (
     <footer className="footer">
@@ -19,7 +19,7 @@ export default function Footer() {
               {column.map(link => {
                 const external = link.href.startsWith('http')
                 return (
-                  <li key={link.href}>
+                  <li key={link.label}>
                     <a
                       href={link.href}
                       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
@@ -42,13 +42,10 @@ export default function Footer() {
         {wordmark.endsWith(MARK) && <span className="footer__wordmark-mark">{MARK}</span>}
       </h2>
 
+      {/* The HTML footer carries the tagline under the wordmark in place of
+          the Framer template's "created by" credit, which is gone with it. */}
       <div className="footer__row">
-        <span className="footer__created">
-          {createdBy.label}{' '}
-          <a href={createdBy.href} target="_blank" rel="noopener noreferrer">
-            {createdBy.name}
-          </a>
-        </span>
+        <span className="footer__tagline">{tagline}</span>
         <span className="footer__copyright">{copyright}</span>
       </div>
     </footer>

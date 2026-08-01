@@ -4,7 +4,7 @@ import content from '../content.js'
 import './Process.css'
 
 export default function Process() {
-  const { index, subtitle, quip, headline, introLines, steps } = content.process
+  const { index, subtitle, quip, headline, steps } = content.process
 
   return (
     <section className="sec-process">
@@ -13,11 +13,6 @@ export default function Process() {
 
         <Reveal variant="rise" className="sec-process__lead">
           <h2 className="sec-process__heading">{headline}</h2>
-          <p className="sec-process__intro">
-            {introLines.map(line => (
-              <span className="sec-process__intro-line" key={line}>{line}</span>
-            ))}
-          </p>
         </Reveal>
 
         <Reveal variant="stagger" className="sec-process__steps">
