@@ -1,0 +1,8 @@
+/* The art always fills whatever frame holds it — the frame owns the radius and
+   the aspect ratio, this only paints inside it. */
+.case-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

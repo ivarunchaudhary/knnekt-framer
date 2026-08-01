@@ -25,16 +25,17 @@
   background: var(--block);
 }
 
-/* Same hatch the tile and the creative frames use, so a case with no artwork
-   yet reads as a scaffold rather than a failed image. */
+/* A case with no client photograph yet carries the generated motif, with the
+   flag pinned over it in the same corner the creative frames use. */
 .case__hero-media--empty {
-  display: grid;
-  place-items: center;
-  background-image: repeating-linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--ink) 5%, transparent) 0 1px,
-    transparent 1px 12px
-  );
+  position: relative;
+}
+
+.case__hero-media--empty .case__block-flag {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  background: var(--white);
 }
 
 .case__hero-img {
@@ -490,19 +491,15 @@
 
 .case__cw { margin: 0; }
 
-/* Placeholder frames until real artwork lands — the tile ruler motif, so an
-   empty frame still reads as part of the system rather than a broken image. */
+/* Generated frames until real screenshots land — CaseArt paints inside, the
+   frame owns the crop, and the kind chip sits on top. */
 .case__cw-thumb {
   position: relative;
   display: block;
+  overflow: hidden;
   aspect-ratio: 1.4 / 1;
   border-radius: var(--r-card);
   background-color: var(--block);
-  background-image: repeating-linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--ink) 5%, transparent) 0 1px,
-    transparent 1px 12px
-  );
 }
 
 .case__cw-kind {

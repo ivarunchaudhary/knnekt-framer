@@ -1,9 +1,9 @@
+import CaseArt from '../components/CaseArt.jsx'
 import ReadinessChart, { weeklyCurve } from '../components/ReadinessChart.jsx'
 import './StudioCase.css'
 
-// The HTML's `kindMeta`, minus the per-kind hue: the creatives are placeholder
-// frames until real artwork lands, and the site's palette does the work that
-// eight arbitrary colours were doing there.
+// The HTML's `kindMeta`, minus the per-kind hue: the label names the kind
+// exactly, and CaseArt below carries the colour the table was there to supply.
 const KIND_LABELS = {
   web: 'Web',
   email: 'Email',
@@ -30,9 +30,16 @@ export default function StudioCase({ item }) {
     <article className="case">
       <header className="case__hero">
         <div className={`case__hero-media${item.img ? '' : ' case__hero-media--empty'}`}>
+          {/* A case with no client photograph yet gets the generated motif
+              rather than a borrowed one — the flag still says what it is. */}
           {item.img
             ? <img className="case__hero-img" src={item.img} alt="" decoding="async" />
-            : <span className="case__block-flag">{item.flag}</span>}
+            : (
+              <>
+                <CaseArt seed={`${item.name}-${item.num}-hero`} accentSeed={item.sector} />
+                <span className="case__block-flag">{item.flag}</span>
+              </>
+            )}
         </div>
 
         <div className="case__hero-txt">
@@ -171,6 +178,9 @@ export default function StudioCase({ item }) {
         {item.creatives.map((creative, i) => (
           <figure className="case__cw" key={`${creative.name}-${i}`}>
             <div className="case__cw-thumb">
+              {/* Generated, not photographed. The seed carries the case name so
+                  two projects never draw the same set of four. */}
+              <CaseArt seed={`${item.name}-${creative.name}-${i}`} accentSeed={creative.kind} />
               <span className="case__cw-kind">{KIND_LABELS[creative.kind] ?? KIND_LABELS.web}</span>
             </div>
             <figcaption>{creative.name}</figcaption>

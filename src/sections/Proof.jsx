@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import SectionHeader from '../components/SectionHeader.jsx'
 import Reveal, { RevealItem } from '../components/Reveal.jsx'
+import CaseArt from '../components/CaseArt.jsx'
 import CaseOverlay from '../components/CaseOverlay.jsx'
 import SprintBento from './SprintBento.jsx'
 import StudioCase from './StudioCase.jsx'
@@ -120,10 +121,10 @@ export default function Proof() {
               onClick={() => setReader({ mode: 'studio', index: i })}
             >
               <span className="sec-proof__tile-ruler" aria-hidden="true" />
-              <span className={`sec-proof__tile-media${item.img ? '' : ' sec-proof__tile-media--empty'}`}>
-                {/* The template case ships without artwork on purpose. Hatched
-                    and labelled rather than left blank, so an empty slot reads
-                    as the scaffold it is instead of a broken image. */}
+              <span className="sec-proof__tile-media">
+                {/* The template case ships without a client photograph. It gets
+                    the generated motif and its flag, so an empty slot reads as
+                    the scaffold it is instead of a broken image. */}
                 {item.img ? (
                   <img
                     className="sec-proof__tile-img"
@@ -133,7 +134,10 @@ export default function Proof() {
                     decoding="async"
                   />
                 ) : (
-                  <span className="sec-proof__tile-flag">{item.flag}</span>
+                  <>
+                    <CaseArt seed={`${item.name}-${item.num}-hero`} accentSeed={item.sector} />
+                    <span className="sec-proof__tile-flag">{item.flag}</span>
+                  </>
                 )}
               </span>
               <span className="sec-proof__tile-meta">
