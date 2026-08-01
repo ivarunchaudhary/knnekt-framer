@@ -1,129 +1,150 @@
 import { describe, it, expect } from 'vitest'
 import content from './content.js'
 
-const SECTIONS = ['nav','hero','marquee','metrics','proof','pillars',
-  'difference','scoreCta','process','trust','field','faq','footer']
+// These guard the content model transcribed from ../konnekt-website-2.html.
+// They replace the suite written against the Framer site's model, which had
+// different sections, a different running order and different copy.
+
+const SECTIONS = [
+  'nav', 'hero', 'marquee', 'doors', 'score', 'trust', 'pillars', 'process',
+  'whyUs', 'difference', 'proof', 'testimonials', 'founder', 'faq', 'insights',
+  'finalCta', 'footer',
+]
 
 describe('content', () => {
-  it('has every section', () => {
-    for (const key of SECTIONS) expect(content[key]).toBeDefined()
+  it('has every section the HTML carries', () => {
+    for (const key of SECTIONS) expect(content[key], key).toBeDefined()
   })
 
-  it('has no placeholder copy', () => {
-    const json = JSON.stringify(content)
-    expect(json).not.toMatch(/TODO|TBD|Lorem|placeholder/i)
+  // The bracketed indices are the reader's map through the page; if one drifts
+  // the numbering visibly skips.
+  it('numbers the indexed sections [01] through [11] in order', () => {
+    const indexed = ['doors', 'score', 'trust', 'pillars', 'process', 'whyUs',
+      'difference', 'proof', 'testimonials', 'faq', 'insights']
+    expect(indexed.map(k => content[k].index))
+      .toEqual(['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11'])
   })
 
-  it('books calls at the real cal.com link', () => {
-    expect(content.nav.cta.href).toBe('https://cal.com/knnekt-studio-c2igyl/30min')
+  // The founder's message is the one section with no index in the HTML.
+  it('leaves the founder message unindexed', () => {
+    expect(content.founder.index).toBeUndefined()
   })
 
-  it('has non-zero metric values', () => {
-    const nums = content.metrics.stats.map(s => Number(String(s.value).replace(/\D/g, '')))
-    expect(nums.some(n => n > 0)).toBe(true)
+  it('routes every call to action at the Readiness Score', () => {
+    const score = '/readiness-score'
+    expect(content.nav.cta.href).toBe(score)
+    expect(content.hero.ctaPrimary.href).toBe(score)
+    expect(content.doors.footnote.cta.href).toBe(score)
+    expect(content.finalCta.cta.href).toBe(score)
   })
 
-  it('has four pillars, each with tags', () => {
-    expect(content.pillars.items).toHaveLength(4)
-    for (const p of content.pillars.items) expect(p.tags.length).toBeGreaterThan(0)
+  it('has both doors, each with its price', () => {
+    expect(content.doors.items).toHaveLength(2)
+    // Door B is listed first in the HTML — the cheaper door leads.
+    expect(content.doors.items.map(d => d.door)).toEqual(['Door B', 'Door A'])
+    for (const door of content.doors.items) {
+      expect(door.price).toMatch(/₹/)
+      expect(door.points.length).toBeGreaterThan(0)
+    }
   })
 
-  it('has seven difference rows', () => {
+  it('has six FAQ items, each with at least one answer paragraph', () => {
+    expect(content.faq.items).toHaveLength(6)
+    for (const item of content.faq.items) {
+      expect(item.q).toBeTruthy()
+      expect(Array.isArray(item.a)).toBe(true)
+      expect(item.a.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('has the five reasons, five posts and three quotes', () => {
+    expect(content.whyUs.items).toHaveLength(5)
+    expect(content.insights.posts).toHaveLength(5)
+    expect(content.testimonials.items).toHaveLength(3)
+  })
+
+  // The HTML flags every quote as unverified. Dropping that flag would turn
+  // sample copy into a claim about real founders.
+  it('keeps the sample flag on every testimonial', () => {
+    for (const item of content.testimonials.items) {
+      expect(item.flag).toBe('· sample')
+    }
+  })
+
+  it('has all seven difference rows', () => {
     expect(content.difference.rows).toHaveLength(7)
-  })
-
-  it('has four process steps', () => {
-    expect(content.process.steps).toHaveLength(4)
-  })
-
-  it('has five FAQ items with answers', () => {
-    expect(content.faq.items).toHaveLength(5)
-    for (const f of content.faq.items) expect(f.a.length).toBeGreaterThan(0)
-  })
-
-  it('hero ghost rotation reuses the marquee mantras', () => {
-    expect(content.hero.ghostRotation).toEqual(content.marquee)
-    expect(content.hero.ghostRotation).toHaveLength(4)
-  })
-
-  it('has no static hero ghost string', () => {
-    expect(content.hero.ghost).toBeUndefined()
-  })
-
-  // The first build collapsed the live site's 14px mono header row and its
-  // separate 62-94px display headline into one `title` key, which made
-  // `title` mean "the quip" in some sections and "the headline" in others.
-  // These guard the corrected three-key model.
-  const HEADED = ['metrics', 'proof', 'pillars', 'difference', 'process', 'trust', 'field', 'faq']
-
-  it('has no section still carrying the ambiguous title key', () => {
-    for (const key of HEADED) expect(content[key].title).toBeUndefined()
-  })
-
-  it('gives every section a display headline except FAQ', () => {
-    for (const key of HEADED) {
-      if (key === 'faq') expect(content.faq.headline).toBeUndefined()
-      else expect(content[key].headline).toBeTruthy()
+    for (const row of content.difference.rows) {
+      expect(row.other).toBeTruthy()
+      expect(row.knnekt).toBeTruthy()
     }
   })
 
-  it('keeps the quip distinct from the display headline', () => {
-    for (const key of HEADED) {
-      if (!content[key].quip || !content[key].headline) continue
-      expect(content[key].quip).not.toBe(content[key].headline)
+  // The Sprint measures kept commitments, not revenue — twelve weeks, one
+  // number. A founder short of twelve weeks would silently misreport their
+  // execution integrity, and an unflagged one would read as verified.
+  it('gives every Sprint founder twelve weeks and a sample flag', () => {
+    const { founders } = content.proof.sprint
+    expect(founders).toHaveLength(4)
+    for (const founder of founders) {
+      expect(founder.commits, founder.name).toHaveLength(12)
+      expect(['sample', 'template']).toContain(founder.flag)
+      expect(founder.portrait).toBeTruthy()
     }
   })
 
-  it('has the quips recovered from the live capture', () => {
-    expect(content.pillars.quip).toBe('FOUR PILLARS')
-    expect(content.process.quip).toBe('NO SCOPE CREEP, NO SURPRISES')
-    expect(content.trust.quip).toBe('NO SPIN')
-    expect(content.field.quip).toBe('READ MORE')
-    expect(content.metrics.quip).toBe('TWO DOORS, ONE CALL')
+  // Every Studio case is a claim about a real engagement, so it has to carry
+  // the evidence the HTML's overlay shows: the twelve commitments, the two
+  // readiness readings, and — the line the whole section is built on — what we
+  // told them not to buy.
+  it('gives every Studio case its scorecard and its refusal', () => {
+    const { cases } = content.proof.studio
+    expect(cases).toHaveLength(4)
+    for (const item of cases) {
+      expect(item.commits, item.name).toHaveLength(12)
+      expect(item.today).toBeGreaterThan(item.intake)
+      expect(item.refused, item.name).toBeTruthy()
+      expect(item.timeline.length).toBeGreaterThan(0)
+      expect(item.assets.length).toBeGreaterThan(0)
+      expect(item.results.length).toBeGreaterThan(0)
+      expect(['sample', 'template']).toContain(item.flag)
+      // The pillars we sold and the pillars we did not, both named.
+      expect(item.services.length + item.off.length).toBe(4)
+    }
   })
 
-  // Difference is the one section whose live header row is the bracketed
-  // index alone.
-  it('leaves Difference without a subtitle or quip', () => {
-    expect(content.difference.subtitle).toBeUndefined()
-    expect(content.difference.quip).toBeUndefined()
+  // The hero's sample readout only makes its point if one column is short:
+  // "most founders don't need what they think they need" is the page's whole
+  // argument, and Customers at 6/20 is it.
+  it('keeps a visible bottleneck in the hero diagnostic', () => {
+    const { pillars, score } = content.hero.diagnostic
+    expect(pillars).toHaveLength(5)
+    expect(score).toBeLessThan(100)
+    const lowest = pillars.reduce((a, b) => (a.pct <= b.pct ? a : b))
+    expect(lowest.pct).toBeLessThan(50)
   })
 
-  it('renders the Proof headline as two separate lines', () => {
-    expect(content.proof.headline).toHaveLength(2)
-  })
-
-  // The live band has no button; a stand-in CTA once lived here and shipped a
-  // dead href. Guard against it creeping back in as "fidelity".
-  it('keeps ScoreCta free of an unsourced CTA', () => {
-    expect(content.scoreCta.cta).toBeUndefined()
-    expect(JSON.stringify(content)).not.toMatch(/coming-soon/)
-  })
-
-  // Every image on the live site has a home in the data. A missing `img`
-  // renders a broken tile rather than throwing, so assert them explicitly.
-  it('gives every pillar, case and field post its own image', () => {
+  it('gives every pillar, real case and lead post its own image', () => {
     for (const item of content.pillars.items) expect(item.img).toBeTruthy()
-    for (const item of content.proof.cases) expect(item.img).toBeTruthy()
-    for (const post of content.field.posts) expect(post.img).toBeTruthy()
+    // The template case ships without artwork deliberately — an empty frame
+    // reads as a scaffold, a borrowed photograph reads as a client.
+    for (const item of content.proof.studio.cases) {
+      if (item.flag !== 'template') expect(item.img, item.name).toBeTruthy()
+    }
+    expect(content.insights.posts.filter(p => p.img)).toHaveLength(3)
     expect(content.nav.avatar).toBeTruthy()
     expect(content.trust.portrait).toBeTruthy()
     expect(content.trust.avatars).toHaveLength(5)
   })
 
-  // These render as separate line boxes on the live site. Collapsing either
-  // back into one string is the same class of defect as the old single
-  // `title` key — it looks harmless in the data and wrong on the page.
-  it('keeps the multi-line Process intro and Trust body as line arrays', () => {
-    expect(content.process.introLines).toHaveLength(3)
-    expect(content.process.intro).toBeUndefined()
-    expect(content.trust.bodyLines).toHaveLength(2)
-    expect(content.trust.body).toBeUndefined()
+  it('carries no leftover scaffolding copy', () => {
+    // "Placeholder" is excluded deliberately: the insights footnote in the
+    // HTML says the posts are placeholders, and that is real copy.
+    expect(JSON.stringify(content)).not.toMatch(/TODO|TBD|Lorem ipsum/i)
   })
 
-  it('has the full three-column footer and its credit line', () => {
-    expect(content.footer.columns).toHaveLength(3)
-    expect(content.footer.ctaLabel).toBe('LETS TALK')
-    expect(content.footer.copyright).toMatch(/ALL RIGHTS RESERVED/)
+  it('has dropped the sections the HTML does not have', () => {
+    expect(content.metrics).toBeUndefined()
+    expect(content.scoreCta).toBeUndefined()
+    expect(content.field).toBeUndefined()
   })
 })
