@@ -1,0 +1,87 @@
+/* Why startups work with us [06] — scoped under .sec-whyus */
+
+.sec-whyus { background: var(--paper); color: var(--ink); }
+
+.sec-whyus__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.sec-whyus__headline {
+  margin: clamp(2.5rem, 7vw, 6.625rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+  max-width: 24ch;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 9.36vw, 5.875rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Five cards: three across, then two — the last two stretch to fill the row
+   rather than leaving a ragged gap. */
+.sec-whyus__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.sec-whyus__card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 3rem 1.5rem 2rem;
+}
+
+.sec-whyus__card:nth-child(4) { grid-column: span 3; }
+.sec-whyus__card:nth-child(5) { grid-column: span 3; }
+
+.sec-whyus__num {
+  margin-bottom: 3.5rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.0417em;
+  color: var(--grey-dark);
+}
+
+.sec-whyus__title {
+  margin: auto 0 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.sec-whyus__body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  letter-spacing: -0.0357em;
+  color: var(--grey-dark);
+}
+
+@media (max-width: 900px) {
+  .sec-whyus__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sec-whyus__card,
+  .sec-whyus__card:nth-child(4),
+  .sec-whyus__card:nth-child(5) { grid-column: span 1; }
+  .sec-whyus__num { margin-bottom: 2rem; }
+}
+
+@media (max-width: 560px) {
+  .sec-whyus__grid { grid-template-columns: 1fr; }
+  .sec-whyus__card { padding: 2rem 1.25rem 1.5rem; }
+  .sec-whyus__num { margin-bottom: 1.5rem; }
+}

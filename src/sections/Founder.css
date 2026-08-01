@@ -1,0 +1,57 @@
+/* Founder's message — scoped under .sec-founder */
+
+.sec-founder { background: var(--paper); color: var(--ink); }
+
+.sec-founder__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  padding-block: clamp(2.5rem, 7vw, 6.625rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+.sec-founder__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 28.3125rem);
+  align-items: start;
+  column-gap: clamp(1.5rem, 3.9vw, 3.5rem);
+}
+
+.sec-founder__headline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7.8vw, 5.875rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-founder__headline-line { display: block; }
+
+.sec-founder__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sec-founder__body p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.836vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.059em;
+  color: var(--ink);
+}
+
+/* The one emphasised word in the closing line. */
+.sec-founder__emphasis {
+  font-style: normal;
+  font-weight: 700;
+  border-bottom: 2px solid var(--lime);
+}
+
+@media (max-width: 900px) {
+  .sec-founder__row { grid-template-columns: 1fr; row-gap: 1.5rem; }
+}

@@ -1,0 +1,132 @@
+/* Testimonials [09] — scoped under .sec-quotes */
+
+.sec-quotes { background: var(--paper); color: var(--ink); }
+
+.sec-quotes__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.sec-quotes__lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24.0625rem;
+  align-items: start;
+  column-gap: clamp(1.5rem, 3.9vw, 3.5rem);
+  margin-top: clamp(2.5rem, 7vw, 6.625rem);
+}
+
+.sec-quotes__headline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 9.36vw, 5.875rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-quotes__headline-line { display: block; }
+
+.sec-quotes__blurb {
+  margin: 0.4375rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.836vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.059em;
+  color: var(--ink);
+}
+
+.sec-quotes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: stretch;
+  margin-top: clamp(2rem, 4.7vw, 4.25rem);
+}
+
+.sec-quotes__card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 2.5rem 1.5rem 2rem;
+}
+
+.sec-quotes__mark {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 0.6;
+  color: var(--ink);
+}
+
+.sec-quotes__quote {
+  margin: 0 0 2rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.sec-quotes__who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.sec-quotes__avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--block);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.sec-quotes__meta { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+
+.sec-quotes__name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.sec-quotes__flag {
+  font-weight: 500;
+  color: var(--grey);
+}
+
+.sec-quotes__role {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+@media (max-width: 900px) {
+  .sec-quotes__lead { grid-template-columns: 1fr; row-gap: 1.5rem; }
+  .sec-quotes__grid { grid-template-columns: 1fr; }
+}

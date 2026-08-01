@@ -1,0 +1,60 @@
+/* Closing CTA — scoped under .sec-final */
+
+.sec-final { background: var(--ink); color: var(--white); }
+
+.sec-final__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.sec-final__block { max-width: 52rem; }
+
+.sec-final__eyebrow {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.057em;
+  text-transform: uppercase;
+  color: var(--white-mute);
+}
+
+.sec-final__headline {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 9.36vw, 5.875rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.sec-final__headline-line { display: block; }
+
+/* "then" is the third line and sits back from the other three in the source. */
+.sec-final__headline-line:nth-child(3) { color: var(--white-mute); }
+
+.sec-final__body {
+  margin: 0 0 2rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.836vw, 1.375rem);
+  line-height: 1.3;
+  letter-spacing: -0.05em;
+  color: var(--white-mute);
+}
+
+.sec-final__note {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.057em;
+  text-transform: uppercase;
+  color: var(--white-mute);
+}

@@ -1,0 +1,193 @@
+/* Doors [01] — every rule scoped under .sec-doors */
+
+.sec-doors { background: var(--paper); color: var(--ink); }
+
+.sec-doors__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* Same lead shape the other sections use: display headline left, supporting
+   copy right. */
+.sec-doors__lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24.0625rem;
+  align-items: start;
+  column-gap: clamp(1.5rem, 3.9vw, 3.5rem);
+  margin-top: clamp(2.5rem, 7vw, 6.625rem);
+}
+
+.sec-doors__headline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 9.36vw, 5.875rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-doors__headline-line { display: block; }
+
+.sec-doors__blurb {
+  margin: 0.4375rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.836vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.059em;
+  color: var(--ink);
+}
+
+/* Two cards, in the site's white-card idiom (10px radius, 48/24/32 padding)
+   shared with Process. */
+.sec-doors__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: stretch;
+  margin-top: clamp(2rem, 4.7vw, 4.25rem);
+}
+
+.sec-doors__card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 3rem 1.5rem 2rem;
+}
+
+.sec-doors__card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sec-doors__door {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.057em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-doors__eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.0417em;
+  color: var(--grey-dark);
+}
+
+.sec-doors__name {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.sec-doors__body {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+  color: var(--grey-dark);
+}
+
+.sec-doors__points {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sec-doors__points li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.sec-doors__points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--ink);
+}
+
+/* Price closes the card, flush to its bottom edge. */
+.sec-doors__price {
+  margin: auto 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.057em;
+  color: var(--ink);
+}
+
+.sec-doors__footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-top: 0.5rem;
+  padding: 2rem 1.5rem;
+  background: var(--block);
+  border-radius: var(--r-card);
+}
+
+.sec-doors__footnote-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.sec-doors__footnote-body {
+  margin: 0;
+  max-width: 44rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  color: var(--grey-dark);
+}
+
+@media (max-width: 900px) {
+  .sec-doors__lead { grid-template-columns: 1fr; row-gap: 1.5rem; }
+  .sec-doors__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .sec-doors__card { padding: 2rem 1.25rem 1.5rem; }
+}
