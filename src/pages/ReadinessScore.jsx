@@ -307,7 +307,11 @@ function Result({ R, identity, optin }) {
 }
 
 /* ---------- app ---------- */
-export default function ReadinessScore() {
+// `embedded` renders the instrument as section [02] of the homepage, which is
+// where the HTML puts it. The only differences are that the page chrome
+// (min-height, its own section header) steps aside and the display line drops
+// from h1 to h2, because the homepage's hero already owns the h1.
+export default function ReadinessScore({ embedded = false }) {
   const [screen, setScreen] = useState('identity') // identity | q | optin | calc | result
   const [ans, setAns] = useState(() => new Array(Q.length).fill(null))
   const [cur, setCur] = useState(0)
@@ -343,21 +347,28 @@ export default function ReadinessScore() {
     // `.score` is the CSS scope — ReadinessScore.css prefixes every selector
     // with it, so this page's reset and its own `.nav`/`.sec-head` rules
     // cannot reach the rest of the site.
-    <div className="score">
+    <div className={embedded ? 'score score--embedded' : 'score'}>
       <div className="page">
         <div className="glow glow-blue" aria-hidden="true" />
         <div className="glow glow-lime" aria-hidden="true" />
         <main className="wrap" id="score">
-          <SectionHead />
+          {!embedded && <SectionHead />}
           <header className="hero-block">
             {/* h1, not the h2 it was as a standalone app: on its own route
                 this is the page's top-level heading, and the site's a11y
                 check asserts exactly one h1 per page. `.disp` is a class, so
                 the type is unchanged. */}
-            <h1 className="disp">
-              <span className="line"><span className="line-in">Find out what's</span></span>
-              <span className="line"><span className="line-in d2">actually in your way.</span></span>
-            </h1>
+            {embedded ? (
+              <h2 className="disp">
+                <span className="line"><span className="line-in">Find out what's</span></span>
+                <span className="line"><span className="line-in d2">actually in your way.</span></span>
+              </h2>
+            ) : (
+              <h1 className="disp">
+                <span className="line"><span className="line-in">Find out what's</span></span>
+                <span className="line"><span className="line-in d2">actually in your way.</span></span>
+              </h1>
+            )}
             <Reveal as="p" className="hero-sub" delay={350}>
               Six pillars. Twenty-one questions. One honest answer — including, sometimes, that you're not ready for us yet.
             </Reveal>

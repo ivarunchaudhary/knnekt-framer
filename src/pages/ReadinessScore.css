@@ -775,3 +775,9 @@
   /* keep logical groups from splitting across a page break */
   .score .neck, .score .r-readout, .score .r-total, .score .gate, .score .door, .score .r-points { break-inside: avoid; page-break-inside: avoid; }
 }
+
+/* Embedded as section [02] of the homepage: the page owns its own vertical
+   rhythm there, and the shell's nav/footer already bookend it. */
+.score--embedded .page { min-height: 0; }
+.score--embedded .wrap { padding-inline: 0; }
+.score--embedded::before { content: none; }
