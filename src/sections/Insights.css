@@ -1,0 +1,193 @@
+/* Insights [11] — scoped under .sec-insights */
+
+.sec-insights { background: var(--paper); color: var(--ink); }
+
+.sec-insights__inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.sec-insights__lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(2.5rem, 7vw, 6.625rem);
+}
+
+.sec-insights__headline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 9.6vw, 5.875rem);
+  line-height: 1;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-insights__cadence {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.057em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* Two tiers on a shared 6-column track: three image-led posts across the top
+   row (span 2), then the two text-only posts (span 3) set apart by a hairline
+   rule, so they read as a deliberate second tier rather than cards that lost
+   their artwork. Cells stretch, so every card's footer sits on one line. */
+.sec-insights__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 3vw, 2.5rem);
+  row-gap: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.sec-insights__post {
+  display: flex;
+  grid-column: span 2;
+}
+
+.sec-insights__post:nth-child(4),
+.sec-insights__post:nth-child(5) {
+  grid-column: span 3;
+  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.sec-insights__link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sec-insights__link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* One ratio for all three, so the media edge — and therefore the tag, date and
+   title beneath it — lands on the same line across the row. The three source
+   crops differ; object-fit absorbs that. */
+.sec-insights__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.625rem;
+  object-fit: cover;
+  border-radius: 0.3125rem;
+  background: var(--ink-deep);
+}
+
+.sec-insights__tag {
+  padding: 0.0625rem 0.4375rem;
+  border-radius: var(--r-tag);
+  background: var(--block);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.sec-insights__meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.sec-insights__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  line-height: 1.2;
+  letter-spacing: -0.056em;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.sec-insights__link:hover .sec-insights__title { text-decoration: underline; }
+
+.sec-insights__excerpt {
+  margin: 0;
+  max-width: 46ch;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  letter-spacing: -0.0357em;
+  color: var(--grey-dark);
+}
+
+/* Pushed to the cell floor so the three "READ ·" lines align even when titles
+   wrap to different depths. */
+.sec-insights__read {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-insights__footnote {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.sec-insights__footnote p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* Two up. Five posts across two columns no longer split into an image row and
+   a text row, so the tier rule and the stretched footer are both dropped —
+   they'd draw a divider beside an image card and open a void under the short
+   one. Posts run at their natural height instead. */
+@media (max-width: 900px) {
+  .sec-insights__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .sec-insights__post,
+  .sec-insights__post:nth-child(4),
+  .sec-insights__post:nth-child(5) { grid-column: span 1; }
+
+  .sec-insights__post:nth-child(4),
+  .sec-insights__post:nth-child(5) { padding-top: 0; border-top: 0; }
+
+  .sec-insights__media { aspect-ratio: 16 / 10; }
+  .sec-insights__excerpt { max-width: none; }
+  .sec-insights__read { margin-top: 0; }
+}
+
+@media (max-width: 560px) {
+  .sec-insights__grid { grid-template-columns: 1fr; row-gap: clamp(2rem, 8vw, 3rem); }
+}
