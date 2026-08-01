@@ -72,11 +72,22 @@
 
 /* ---- Tile ---- */
 
+/* A real <button>: the tile opens the case reader in place rather than
+   navigating, so the element has to be the control it acts like. The reset
+   below is what keeps it looking identical to the anchor it replaced. */
 .sec-proof__tile {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
   color: inherit;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .sec-proof__tile:focus-visible {
@@ -113,6 +124,31 @@
   border-radius: var(--r-card);
   aspect-ratio: 1.08 / 1;
   background: var(--block);
+}
+
+/* Scaffold treatment for a case with no artwork yet — the same hatch the
+   case reader's creative frames use, so it reads as deliberate. */
+.sec-proof__tile-media--empty {
+  display: grid;
+  place-items: center;
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ink) 5%, transparent) 0 1px,
+    transparent 1px 12px
+  );
+}
+
+.sec-proof__tile-flag {
+  padding: 0.3125rem 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  border-radius: var(--r-tag);
+  background: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey);
 }
 
 .sec-proof__tile-img {
@@ -170,4 +206,535 @@
   .sec-proof__blurb {
     max-width: 100%;
   }
+}
+
+/* ---- The Sprint half of [08] ---- */
+/* Structured after the HTML: a ruled two-column head, a stepped founder
+   carousel, the founder bento, then the dashed pilot card. Rendered in the
+   site's own light idiom — white cards on paper, 10px radius, 8px gutters —
+   rather than the HTML's dark surfaces. */
+
+.sec-proof__note p {
+  margin: 0 0 1.25rem;
+  max-width: 68ch;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+  color: var(--grey-dark);
+}
+
+.sec-proof__sprint {
+  margin-top: clamp(3rem, 8vw, 6.5rem);
+  padding-top: clamp(3rem, 8vw, 6.5rem);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.sec-proof__sprint-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: clamp(1.5rem, 3.9vw, 3.5rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.sec-proof__sprint-headline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7.8vw, 5.875rem);
+  line-height: 0.97;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-proof__sprint-intro { max-width: 48ch; }
+
+.sec-proof__sprint-note {
+  margin: 0.875rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+  color: var(--grey-dark);
+}
+
+/* Shared mono chip — the "Door B · …" labels above the head and the nav. */
+.sec-proof__chip {
+  display: inline-block;
+  padding: 0.3125rem 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  border-radius: var(--r-tag);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ---- Carousel control ---- */
+
+.sec-proof__carousel-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.sec-proof__carousel-ctl {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+/* Class-scoped, not `… button` — the type selector outranked the pill class
+   below and squashed the "open full card" control into a 38px circle. */
+.sec-proof__carousel-step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  border-radius: 50%;
+  background: var(--white);
+  font-size: 1.1875rem;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sec-proof__carousel-step:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.sec-proof__carousel-step:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.sec-proof__carousel-name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: -0.04em;
+  text-align: right;
+  color: var(--ink);
+}
+
+.sec-proof__carousel-pos {
+  min-width: 3rem;
+  padding-inline: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--grey);
+}
+
+/* Opens the founder's card full-screen. The bento itself is clickable for
+   pointer users; this is the same action reachable from the keyboard. */
+.sec-proof__carousel-open {
+  margin-left: 0.375rem;
+  padding: 0.625rem 1.125rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  border-radius: var(--r-pill);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sec-proof__carousel-open:hover { background: var(--ink); color: var(--white); }
+
+.sec-proof__carousel-open:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.sec-proof__bento-open { cursor: pointer; }
+
+/* The mono head row above the founder's card inside the overlay. */
+.sec-proof__ov-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: clamp(1rem, 2.5vw, 1.75rem);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* ---- Founder bento ---- */
+
+.sec-proof__bento {
+  display: grid;
+  grid-template-columns: 1.05fr 1.2fr 1.2fr;
+  align-items: stretch;
+  gap: 0.5rem;
+  animation: sec-proof-fade 0.4s ease;
+}
+
+@keyframes sec-proof-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sec-proof__bento { animation: none; }
+}
+
+.sec-proof__bcol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sec-proof__bcard {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--r-card);
+  padding: 1.625rem;
+}
+
+.sec-proof__bcard--impact,
+.sec-proof__bcard--quote {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin: 0;
+  padding: 1.875rem;
+}
+
+/* Portrait */
+
+.sec-proof__portrait {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  min-height: 22.5rem;
+  background: var(--block);
+}
+
+.sec-proof__portrait-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Bottom scrim, so the placeholder note stays legible over any photograph. */
+.sec-proof__portrait::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(180deg, transparent, rgba(10, 10, 10, 0.72));
+}
+
+.sec-proof__portrait-flag {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
+  padding: 0.1875rem 0.4375rem;
+  border-radius: var(--r-tag);
+  background: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-proof__portrait-note {
+  position: absolute;
+  left: 1.125rem;
+  right: 1.125rem;
+  bottom: 1rem;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--white-mute);
+}
+
+/* Impact card */
+
+.sec-proof__avatars {
+  display: flex;
+  margin-bottom: 1.375rem;
+}
+
+.sec-proof__avatar {
+  width: 2.375rem;
+  height: 2.375rem;
+  margin-left: -0.625rem;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--block);
+}
+
+.sec-proof__avatar:first-child { margin-left: 0; }
+
+.sec-proof__bcard-title {
+  margin: 0 0 0.875rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.sec-proof__bcard-body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  letter-spacing: -0.035em;
+  color: var(--grey-dark);
+}
+
+/* Stat pairs */
+
+.sec-proof__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.sec-proof__stats--foot {
+  margin-top: auto;
+  padding-top: 1.625rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+/* The transparent rule is carried by every value, not just the accented one,
+   so both labels in a pair sit on the same baseline. */
+.sec-proof__stat-value {
+  display: inline-block;
+  border-bottom: 3px solid transparent;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+/* The accent stat carries a solid ink underline — the cohort block stays on
+   the black/white palette, so weight and rule do the emphasis, not hue. */
+.sec-proof__stat--accent .sec-proof__stat-value {
+  border-bottom-color: var(--ink);
+}
+
+.sec-proof__stat-label {
+  display: block;
+  margin-top: 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* Quote card */
+
+.sec-proof__qmark {
+  display: block;
+  height: 1.625rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 3.5rem;
+  line-height: 0.75;
+  color: var(--ink);
+}
+
+.sec-proof__quote {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.0625rem, 2vw, 1.3125rem);
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+/* Twelve weeks, kept vs missed. Kept cells fill ink; missed cells stay
+   hollow, outlined — filled vs empty carries the read without colour. */
+.sec-proof__commits { margin-top: 1.375rem; }
+
+.sec-proof__commits-cap {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.sec-proof__commits-row {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.sec-proof__week {
+  flex: 1;
+  height: 1rem;
+  border-radius: 3px;
+}
+
+.sec-proof__week--kept { background: var(--ink); }
+
+.sec-proof__week--missed {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.sec-proof__who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.sec-proof__who-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: 50%;
+  background: var(--block);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.sec-proof__who-meta { display: flex; flex-direction: column; gap: 0.1875rem; min-width: 0; }
+
+.sec-proof__who-name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.sec-proof__who-flag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--grey);
+}
+
+.sec-proof__who-role {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* ---- The manual pilot card ---- */
+
+.sec-proof__gap {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.875rem;
+  margin-top: 0.5rem;
+  padding: clamp(1.625rem, 3.5vw, 2.5rem);
+  border: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent);
+  border-radius: var(--r-card);
+}
+
+.sec-proof__gap-title {
+  margin: 0 0 0.875rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.375rem, 2.8vw, 1.875rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.sec-proof__gap-body {
+  margin: 0;
+  max-width: 56ch;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+  color: var(--grey-dark);
+}
+
+.sec-proof__gap-link {
+  flex: none;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--ink);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sec-proof__gap-link:hover { background: var(--ink); color: var(--white); }
+
+.sec-proof__gap-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* Two columns: the portrait keeps its own full-height column on the left and
+   the two card columns stack on the right. Letting it span the full width
+   instead cropped the photograph to a letterbox. */
+@media (max-width: 1080px) {
+  .sec-proof__bento { grid-template-columns: 1fr 1fr; }
+  .sec-proof__portrait { grid-row: span 2; }
+}
+
+@media (max-width: 820px) {
+  .sec-proof__sprint-head { grid-template-columns: 1fr; align-items: start; row-gap: 1rem; }
+  .sec-proof__bento { grid-template-columns: 1fr; }
+  .sec-proof__gap { grid-template-columns: 1fr; justify-items: start; }
 }
